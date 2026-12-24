@@ -1,0 +1,16 @@
+ENGINE_A (ascending prime order, 16-bit LUT, exact max_x truncation bound, 4 threads)
+ENGINE_A k=90..180 total_time=20.12s
+  k=92 S(k)=21950 diam=516 nodes=4788
+  k=93 S(k)=22474 diam=516 nodes=5147
+  k=100 S(k)=26352 diam=582 nodes=8416
+  k=110 S(k)=32502 diam=640 nodes=19636
+  k=121 S(k)=39926 diam=720 nodes=44433
+  k=130 S(k)=46744 diam=796 nodes=85889
+  k=140 S(k)=54976 diam=854 nodes=154797
+  k=150 S(k)=63976 diam=932 nodes=322208
+  k=160 S(k)=73712 diam=1002 nodes=709292
+  k=170 S(k)=84278 diam=1112 nodes=1501604
+  k=180 S(k)=95534 diam=1140 nodes=2926710
+
+ENGINE_B (dynamic MRV most-constrained-prime-first, direct bit scanning, no LUT, 4 threads)
+ENGINE_B_MRV verified=91 fails=0 total_time=142.41s
