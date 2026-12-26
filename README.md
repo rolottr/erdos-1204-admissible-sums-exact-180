@@ -1,33 +1,35 @@
-# Erdos Problem #1204 — Dual-Verified Exact Minimal Admissible Tuple Sums $S(k) = k B(k)$ for $90 \le k \le 180$
+# Erdős Problem #1204 — Independent Dual-Engine Confirmation of Exact Minimal Admissible Tuple Sums $S(k) = k B(k)$ for $90 \le k \le 180$
 
 ## Problem Statement & Scope
 
 For each integer $k \ge 1$, an **admissible $k$-tuple** is a set $A = \{a_1 < a_2 < \dots < a_k\} \subset \mathbb{Z}_{\ge 0}$ that does not cover all residue classes modulo any prime $p$ (equivalently, $|A \bmod p| < p$ for every prime $p \le k$). Let
 $$S(k) = \min_{A \text{ admissible, } |A|=k} \sum_{i=1}^k a_i, \qquad B(k) = \frac{S(k)}{k}.$$
-Erdos Problem #1204 asks for the exact asymptotic behavior of $B(k)$ as $k \to \infty$.
+Erdős Problem #1204 asks for the exact asymptotic behavior of $B(k)$ as $k \to \infty$.
 
-This repository establishes **70 newly dual-verified exact values** of $S(k)$ and $B(k)$ for $111 \le k \le 180$ (extending the dual-verified exact frontier from $k = 110$ to $k = 180$):
-- **Exact baseline reproduction ($90 \le k \le 110$):** Reproduces all 21 dual-verified exact values of `backlands420/erdos-1204-min-mean` identically (including the exact greedy-optimality break at $k = 93$, where $S(93) = 22{,}474 < G(93) = 22{,}480$).
-- **Independent dual-engine confirmation ($111 \le k \le 121$):** Independently certifies all 11 single-engine values previously reported for $111 \le k \le 121$ (e.g., $S(121) = 39{,}926$, diameter $720$).
-- **59 brand-new exact values ($122 \le k \le 180$):** Extends the exact table up to **$S(180) = 95{,}534$** ($B(180) = 530.7444\dots$, diameter $a_{180} = 1{,}140$), proving that the greedy admissible sequence (OEIS [A135311](https://oeis.org/A135311)) is strictly suboptimal for all $88$ consecutive integers $93 \le k \le 180$, with the exact sum gap $G(k) - S(k)$ growing from $6$ at $k = 93$ to **$1{,}222$ at $k = 180$**.
+**Independent confirmation (not new values):** **Víctor Uceda Uceda's table (23 December 2026)** already established exact values of $S(k)$ through **$k = 234$**. This repository provides an **independent dual-engine confirmation** of all 91 exact values for $90 \le k \le 180$:
+- **Exact confirmation of `backlands420/erdos-1204-min-mean` ($90 \le k \le 121$):** Matches all 21 dual-verified values ($90 \le k \le 110$, including the exact greedy-optimality break at $k = 93$, where $S(93) = 22{,}474 < G(93) = 22{,}480$) and all 11 values for $111 \le k \le 121$ (e.g., $S(121) = 39{,}926$, diameter $720$).
+- **Independent dual-engine confirmation of Víctor Uceda Uceda's 23 December table up to $k = 180$ ($122 \le k \le 180$):** Independently confirms all 59 exact values up to **$S(180) = 95{,}534$** ($B(180) = 530.7444\dots$, diameter $a_{180} = 1{,}140$), confirming that the greedy admissible sequence (OEIS [A135311](https://oeis.org/A135311)) is strictly suboptimal for all $88$ consecutive integers $93 \le k \le 180$, with the exact sum gap $G(k) - S(k)$ growing from $6$ at $k = 93$ to **$1{,}222$ at $k = 180$**. None of $122 \le k \le 180$ are claimed as new.
 
-> **Scope note:** This is a finite exact computational extension and verification package ($90 \le k \le 180$). It does not resolve the asymptotic conjecture of Erdos Problem #1204 as $k \to \infty$.
+> **Scope note:** This is a finite independent dual-engine confirmation package ($90 \le k \le 180$) of previously established exact values (Víctor Uceda Uceda's 23 December table already reaches $k = 234$). It does not resolve the asymptotic conjecture of Erdős Problem #1204 as $k \to \infty$.
 
 ## Prior Work & Credits
 
-- **EPAD Working Report (July 2026):** Established exact values through $k = 22$ and analyzed the greedy admissible sequence.
-- **OEIS A135311:** Greedy admissible sequence starting at $0$ (matches optimal $S(k)$ for $1 \le k \le 92$, first beaten at $k = 93$).
+- **Víctor Uceda Uceda (23 December 2026):** Established the exact table of minimal admissible tuple sums $S(k)$ extending through **$k = 234$**; our runs for $90 \le k \le 180$ provide an independent dual-engine confirmation of that table up to $k = 180$.
 - **`backlands420/erdos-1204-min-mean` (Dec 2026):** Dual-verified exact values $1 \le k \le 110$, single-engine exact values $111 \le k \le 121$, and first proved that greedy fails at $k = 93$.
 - **`davidbp87-droid` (Dec 2026):** Heuristic upper bounds on $B(k)$ for $235 \le k \le 400$.
+- **EPAD Working Report (July 2026):** Established exact values through $k = 22$ and analyzed the greedy admissible sequence.
+- **OEIS A135311:** Greedy admissible sequence starting at $0$ (matches optimal $S(k)$ for $1 \le k \le 92$, first beaten at $k = 93$).
 
 ## Dual Independent Exact Verification
 
-Without loss of generality, any minimal-sum admissible $k$-tuple satisfies $a_1 = 0$, so its omitted residue class $r_p$ modulo each prime $p \le k$ lies in $\{1, \dots, p-1\}$. Every value $90 \le k \le 180$ is proved exact by **two completely independent C++ bitset branch-and-bound engines** (both operating over $[0, 3071]$ with exact truncation guard $\max_x = (\mathrm{UB} - 1) - \sum_{i=1}^{k-1} a_i^{(\text{alive})} < 3072$):
+Without loss of generality, any minimal-sum admissible $k$-tuple satisfies $a_1 = 0$, so its omitted residue class $r_p$ modulo each prime $p \le k$ lies in $\{1, \dots, p-1\}$. Every value $90 \le k \le 180$ is independently confirmed exact by **two completely independent C++ bitset branch-and-bound engines** (both operating over $[0, 3071]$ with exact truncation guard $\max_x = (\mathrm{UB} - 1) - \sum_{i=1}^{k-1} a_i^{(\text{alive})} < 3072$):
 
 1. **Engine A (`src/engine_a_1204.cpp`):** Fixed ascending prime order $p = 2, 3, 5, \dots$, 16-bit lookup-table (`pop16`/`sum16`) prefix-sum evaluation, exact `max_x` free-prime skipping, and best-first residue ordering. Computes and archives all 91 exact optimal tuples for $90 \le k \le 180$ in **20.12 s** (4 threads; $k = 180$ visits $2{,}926{,}710$ nodes).
 2. **Engine B (`src/engine_b_1204.cpp`):** Completely independent dynamic **Minimum Remaining Values (MRV)** verifier — no fixed prime order, no lookup tables, direct bit scanning (`__builtin_ctzll`), selecting at every node the unsatisfied prime with the fewest feasible residue classes and applying unit propagation. Independently checks admissibility of every witness and proves **no** admissible $k$-tuple has sum $< S(k)$ for all 91 values (`verified=91 fails=0` in **142.41 s**, 4 threads).
 
-## Newly Dual-Verified Exact Table ($111 \le k \le 180$)
+## Independently Confirmed Exact Table ($111 \le k \le 180$)
+
+*(Independent dual-engine confirmation of Víctor Uceda Uceda's 23 December 2026 exact table, which extends to $k = 234$.)*
 
 | $k$ | Exact $S(k)$ | $B(k) = S(k)/k$ | Diameter $a_k$ | Greedy $G(k)$ | Savings $G(k)-S(k)$ | $B(k)/(k \ln k)$ |
 |---:|---:|---:|---:|---:|---:|---:|

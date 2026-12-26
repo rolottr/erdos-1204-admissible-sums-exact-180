@@ -194,7 +194,7 @@ def main():
     print("Verified 91 optimal admissible tuples for 90 <= k <= 180 (all primes p <= k).")
     print("Baseline match (90 <= k <= 110): 21/21 exact match with backlands420.")
     print("Greedy comparison (OEIS A135311): S(k) == G(k) for 90..92; S(k) < G(k) for all 88 values 93..180.")
-    print("Frontier k=180: S(180) = %d, B(180) = %.6f, diam = %d, greedy G(180) = %d (savings = %d)." % (
+    print("Confirmed endpoint k=180: S(180) = %d, B(180) = %.6f, diam = %d, greedy G(180) = %d (savings = %d)." % (
         s180, s180 / 180.0, d180, g180, g180 - s180))
     print("RESULT: PASS")
 
